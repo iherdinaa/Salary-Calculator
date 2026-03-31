@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Calculator Malaysia (Take Home Pay) | EPF, SOCSO, EIS, PCB</title>
+    <meta name="description" content="Calculate your net salary in Malaysia after EPF, SOCSO, EIS, and PCB deductions instantly. Free tool for employees and employers.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for easy maintenance */
+        :root {
+            --primary: #0055a4; /* Official/Functional Blue */
+            --primary-hover: #004488;
+            --secondary: #4b5563;
+            --bg-light: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border: #d1d5db;
+            --success: #059669;
+            --danger: #dc2626;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.4;
+            font-size: 13px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Layout Containers */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.1s;
+            font-size: 0.85rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.1s;
+            border: 1px solid transparent;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 30px 0 20px;
+            text-align: left;
+            background: transparent;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 100%;
+            margin: 0;
+        }
+
+        /* Main Calculator Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            margin-top: 0;
+            padding-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                margin-top: 0;
+            }
+        }
+
+        /* Card Style */
+        .card {
+            background: var(--card-bg);
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #ffffff;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.075), 0 0 0 2px rgba(0, 85, 164, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        /* Result Panel Styles */
+        .result-panel {
+            position: sticky;
+            top: 60px;
+            height: fit-content;
+        }
+
+        .placeholder-text {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 20px 0;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .result-content {
+            display: none; /* Hidden until calculated */
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            padding: 2px 0;
+        }
+
+        .result-item.total {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .result-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #f3f4f6;
+            border-radius: 4px;
+        }
+
+        .result-section-employee {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        .result-section-employer {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        .result-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .indicator-red {
+            background-color: #ef4444;
+        }
+
+        .indicator-blue {
+            background-color: #3b82f6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .cta-group .btn {
+            flex: 1;
+            font-size: 0.7rem;
+            padding: 12px 10px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+        }
+
+        .highlight-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .highlight-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .highlight-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Visual Bar */
+        .visual-bar-container {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 0;
+            margin: 15px 0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .bar-net { background: var(--success); height: 100%; transition: width 0.3s ease; }
+        .bar-deduction { background: var(--danger); height: 100%; transition: width 0.3s ease; }
+
+        /* Contribution Section Styles */
+        .contribution-section {
+            padding: 40px 0;
+            background-color: #ffffff;
+            border-top: 1px solid var(--border);
+        }
+        .contribution-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        .contribution-tab {
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+        .contribution-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .contribution-content {
+            display: none;
+        }
+        .contribution-content.active {
+            display: block;
+        }
+        .contribution-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .contribution-table th, .contribution-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .contribution-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+        .contribution-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+
+        /* Template Section Styles */
+        .template-section {
+            padding: 40px 0;
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border);
+        }
+
+        .template-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .template-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .template-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .template-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .template-preview {
+            height: 180px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 0 0 1px #fff;
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        /* A4 Document Simulation */
+        .doc-page {
+            background: white;
+            width: 100%;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+        }
+
+        .doc-header { height: 10px; background: #e2e8f0; width: 60%; border-radius: 2px; }
+        .doc-line { height: 6px; background: #f1f5f9; width: 100%; border-radius: 2px; }
+        .doc-row { display: flex; gap: 5px; }
+        .doc-cell { height: 6px; background: #f1f5f9; flex: 1; border-radius: 2px; }
+        .doc-highlight { height: 8px; background: #dbeafe; width: 40%; border-radius: 2px; margin-top: auto; }
+
+
+        .template-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .template-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .template-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-template {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+
+        .content-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            text-align: left;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+
+        .content-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .content-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .content-card p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .formula-box {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 2px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .formula-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .component-item {
+            padding: 12px;
+            border-radius: 2px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+        }
+
+        .component-item strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .component-item p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        /* Improved Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 8px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .styled-table thead tr {
+            background-color: #f3f4f6;
+            color: var(--text-main);
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 10px 12px;
+        }
+
+        .styled-table th {
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+
+        .styled-table tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .styled-table tbody tr:nth-of-type(even) {
+            background-color: #f9fafb;
+        }
+
+        .styled-table tbody tr:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* Button Links */
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 2px;
+            font-weight: 600;
+            transition: all 0.1s;
+            font-size: 0.85rem;
+        }
+
+        .btn-link:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+            transform: none;
+            box-shadow: none;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #9ca3af;
+        }
+
+        .footer-link {
+            display: block;
+            margin-bottom: 6px;
+            color: #d1d5db;
+            font-size: 0.8rem;
+            transition: color 0.1s;
+        }
+
+        .footer-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr;
+            }
+        }
+
+        .footer-col-links {
+            padding-left: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-col-links {
+                padding-left: 0;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-col:first-child {
+                grid-column: span 2;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-col:first-child {
+                grid-column: span 1;
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 2px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+            color: var(--text-muted);
+        }
+
+        .modal h2 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        #modalFeedback {
+            display: none;
+            padding: 20px;
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .success-icon {
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 15px;
+            color: #22c55e;
+        }
+
+        /* No-JS Fallback */
+        noscript .result-content {
+            display: none !important;
+        }
+        noscript .placeholder-text {
+            display: block !important;
+        }
+        .result-item span:last-child {
+            text-align: right;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">SalaryCalc MY</a>
+            <nav class="nav-menu">
+                <a href="#templates" class="btn btn-primary">Free Salary Templates</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Salary Calculator Malaysia (Take Home Pay)</h1>
+            <p>Calculate your net salary after EPF, SOCSO & statutory deductions instantly with our free tool.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="main-layout">
+            
+            <!-- Left Side: Form Input -->
+            <section class="card">
+                <h2 class="card-title">Enter Salary Details</h2>
+                <form id="salaryForm">
+                    <div class="form-group">
+                        <label class="form-label" for="grossSalary">Gross Monthly Salary (RM)</label>
+                        <p style="font-size: 0.7rem; color: #dc2626; margin-top: -2px; margin-bottom: 4px; font-weight: 600;">*Required</p>
+                        <input type="number" id="grossSalary" class="form-input" placeholder="e.g. 5000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="bonus">Bonus / Allowance (RM)</label>
+                        <p style="font-size: 0.7rem; color: #9ca3af; margin-top: -2px; margin-bottom: 4px;">(Optional)</p>
+                        <input type="number" id="bonus" class="form-input" placeholder="e.g. 1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="maritalStatus">Marital Status</label>
+                        <p style="font-size: 0.7rem; color: #9ca3af; margin-top: -2px; margin-bottom: 4px;">(Optional)</p>
+                        <select id="maritalStatus" class="form-select">
+                            <option value="single">Single</option>
+                            <option value="married">Married</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nationality">Nationality</label>
+                        <p style="font-size: 0.7rem; color: #9ca3af; margin-top: -2px; margin-bottom: 4px;">(Optional)</p>
+                        <select id="nationality" class="form-select">
+                            <option value="malaysian">Malaysian</option>
+                            <option value="non-malaysian">Non-Malaysian</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Statutory Contributions</label>
+                        <p style="font-size: 0.7rem; color: #9ca3af; margin-top: -2px; margin-bottom: 4px;">(Optional)</p>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                            <label class="checkbox-item" style="background: #f9fafb; border: 1px solid var(--border); padding: 10px; border-radius: 6px;">
+                                <input type="checkbox" id="includeEpf" checked> EPF
+                            </label>
+                            <label class="checkbox-item" style="background: #f9fafb; border: 1px solid var(--border); padding: 10px; border-radius: 6px;">
+                                <input type="checkbox" id="includeSocso" checked> SOCSO
+                            </label>
+                            <label class="checkbox-item" style="background: #f9fafb; border: 1px solid var(--border); padding: 10px; border-radius: 6px;">
+                                <input type="checkbox" id="includeEis" checked> EIS
+                            </label>
+                            <label class="checkbox-item" style="background: #f9fafb; border: 1px solid var(--border); padding: 10px; border-radius: 6px;">
+                                <input type="checkbox" id="includePcb" checked> PCB
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Calculate Salary</button>
+                        <button type="reset" id="resetBtn" class="btn btn-outline">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Side: Result Panel -->
+            <aside class="result-panel">
+                <div class="card" id="resultCard">
+                    <h2 class="card-title">Calculation Results</h2>
+                    
+                    <!-- Placeholder (Visible by default/No-JS) -->
+                    <div id="placeholder" class="placeholder-text">
+                        <p>Enter your salary details to see calculation results</p>
+                    </div>
+
+                    <!-- Results (Hidden until calculated) -->
+                    <div id="results" class="result-content">
+                        <div class="result-item">
+                            <span>Gross Monthly Salary</span>
+                            <span id="resGrossMonthly">RM 0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Gross Annual Salary</span>
+                            <span id="resGrossAnnual">RM 0.00</span>
+                        </div>
+
+                        <div class="visual-bar-container">
+                            <div id="barNet" class="bar-net" style="width: 70%;"></div>
+                            <div id="barDeduction" class="bar-deduction" style="width: 30%;"></div>
+                        </div>
+
+                        <div class="result-section result-section-employee">
+                            <h4 class="result-section-title">
+                                <span class="indicator-dot indicator-red"></span>
+                                Employee Deductions
+                            </h4>
+                            <div class="result-item">
+                                <span id="labelEpf">EPF (11%)</span>
+                                <span id="resEpf">- RM 0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span id="labelSocso">SOCSO (0.5%)</span>
+                                <span id="resSocso">- RM 0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span id="labelEis">EIS (0.2%)</span>
+                                <span id="resEis">- RM 0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span id="labelTax">PCB (0%)</span>
+                                <span id="resTax">- RM 0.00</span>
+                            </div>
+                            <div class="result-item" style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #f3f4f6; font-weight: 700; color: #ef4444; margin-bottom: 0;">
+                                <span>Total Employee Deductions</span>
+                                <span id="resTotalDeductions">- RM 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="result-section result-section-employer">
+                            <h4 class="result-section-title">
+                                <span class="indicator-dot indicator-blue"></span>
+                                Employer Contributions
+                            </h4>
+                            <div class="result-item">
+                                <span id="labelEpfEmployer">EPF (13%)</span>
+                                <span id="resEpfEmployer">RM 0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span id="labelSocsoEmployer">SOCSO (1.75%)</span>
+                                <span id="resSocsoEmployer">RM 0.00</span>
+                            </div>
+                            <div class="result-item">
+                                <span id="labelEisEmployer">EIS (0.2%)</span>
+                                <span id="resEisEmployer">RM 0.00</span>
+                            </div>
+                            <div class="result-item" style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #f3f4f6; font-weight: 700; color: #3b82f6;">
+                                <span>Total Employer Contributions</span>
+                                <span id="resTotalEmployerContribution">RM 0.00</span>
+                            </div>
+                            <div class="result-item" style="font-weight: 700; color: #3b82f6; margin-bottom: 0;">
+                                <span>Total Cost to Employer</span>
+                                <span id="resTotalEmployerCost">RM 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <div style="margin-bottom: 15px;">
+                                <span class="highlight-label">Monthly Take Home Pay</span>
+                                <span id="resNetMonthly" class="highlight-value">RM 0.00</span>
+                            </div>
+                            <div style="padding-top: 15px; border-top: 1px solid #e2e8f0;">
+                                <span class="highlight-label">Annual Take Home Pay</span>
+                                <span id="resNetAnnual" class="highlight-value">RM 0.00</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.65rem; color: var(--text-muted); text-align: center; font-style: italic; margin-top: 10px;">Estimated values for reference</p>
+
+                        <div id="incomeGroupSection" class="highlight-box" style="display: none; text-align: left; padding: 15px; border-radius: 12px; border: 1px solid;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">Your Income Group</span>
+                                <span id="resIncomeGroupLabel" style="color: white; padding: 3px 10px; border-radius: 9999px; font-size: 0.8rem; font-weight: 800;">B40</span>
+                            </div>
+                            <p id="resIncomeGroupDescription" style="font-size: 0.85rem; color: #334155; line-height: 1.5; margin: 0;">
+                                With your total monthly income, you’re in the <strong id="resIncomeGroupText">B40 (lower income group)</strong> in Malaysia.
+                            </p>
+                            <p style="font-size: 0.65rem; color: #64748b; margin-top: 12px; font-style: italic; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 8px;">
+                                This is an estimate based on individual salary. Actual group depends on household income.
+                            </p>
+                        </div>
+
+                        <div class="cta-group">
+                            <button id="downloadReportBtn" class="btn btn-primary">
+                                Download Salary Report
+                            </button>
+                            <button id="downloadPayslipBtn" class="btn btn-primary">
+                                Download Salary Payslip
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- SEO Content Sections -->
+    <section class="content-section">
+        <div class="container">
+            <!-- Section 1: Formula -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>What are the components of a salary calculator?</h2>
+                <p>Calculating your take-home pay involves subtracting all statutory deductions from your total earnings. Use this standard formula to verify your payslip:</p>
+                <div class="formula-box">
+                    <span class="formula-text">Net Salary = Gross Salary – Total Deductions</span>
+                </div>
+                <p><strong>Total Deductions</strong> typically include contributions to <strong>EPF</strong>, <strong>SOCSO</strong>, <strong>EIS</strong>, and <strong>PCB (Monthly Tax Deduction)</strong>.</p>
+            </div>
+
+            <!-- Section 3: Comparison Table -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>Salary Terms Comparison Table</h2>
+                <p>Quick reference guide to the most common statutory terms found on Malaysian payslips:</p>
+                <div class="table-container">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Term</th>
+                                <th>Description</th>
+                                <th>Impact on Net Pay</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>EPF (KWSP)</strong></td>
+                                <td>Employee Provident Fund for retirement savings.</td>
+                                <td>Reduces current net pay; increases long-term savings.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SOCSO (PERKESO)</strong></td>
+                                <td>Social security protection for workplace injuries.</td>
+                                <td>Small deduction for comprehensive insurance coverage.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>EIS (SIP)</strong></td>
+                                <td>Employment Insurance System for job loss protection.</td>
+                                <td>Minimal deduction to provide a safety net during unemployment.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PCB (MTD)</strong></td>
+                                <td>Monthly Tax Deduction for income tax payments.</td>
+                                <td>Varies based on your specific annual income bracket.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 4: Contribution Tables -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>EPF, SOCSO & EIS Contribution Tables</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Quick reference for employer and employee contribution rates in Malaysia (Updated 2026)</p>
+                
+                <div class="contribution-tabs">
+                    <div class="contribution-tab active" onclick="openTab(event, 'epf')">EPF (KWSP)</div>
+                    <div class="contribution-tab" onclick="openTab(event, 'socso')">SOCSO (PERKESO)</div>
+                    <div class="contribution-tab" onclick="openTab(event, 'eis')">EIS</div>
+                </div>
+
+                <div id="epf" class="contribution-content active">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Salary Range</th>
+                                <th>Employee (%)</th>
+                                <th>Employer (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>≤ RM5,000</td><td>11%</td><td>13%</td></tr>
+                            <tr><td>> RM5,000</td><td>11%</td><td>12%</td></tr>
+                            <tr><td>Age 60+</td><td>5.5%</td><td>6.5%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="socso" class="contribution-content">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Salary Range (RM)</th>
+                                <th>Employee (RM)</th>
+                                <th>Employer (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0–30</td><td>0.10</td><td>0.40</td></tr>
+                            <tr><td>30–50</td><td>0.20</td><td>0.70</td></tr>
+                            <tr><td>50–70</td><td>0.30</td><td>1.10</td></tr>
+                            <tr><td>70–100</td><td>0.40</td><td>1.50</td></tr>
+                            <tr><td>4,000+</td><td>19.75</td><td>69.05</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="eis" class="contribution-content">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Salary Range (RM)</th>
+                                <th>Employee (RM)</th>
+                                <th>Employer (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0–30</td><td>0.05</td><td>0.05</td></tr>
+                            <tr><td>30–50</td><td>0.10</td><td>0.10</td></tr>
+                            <tr><td>50–70</td><td>0.15</td><td>0.15</td></tr>
+                            <tr><td>70–100</td><td>0.20</td><td>0.20</td></tr>
+                            <tr><td>4,000+</td><td>7.90</td><td>7.90</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- Section 5: PCB (Monthly Tax Deduction) -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>PCB (Monthly Tax Deduction)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Estimate how much income tax is deducted from your salary</p>
+                
+                <h3>Quick PCB Estimate</h3>
+                <table class="styled-table" style="margin-bottom: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Monthly Salary (RM)</th>
+                            <th>Estimated PCB (RM)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>RM2,000</td><td>RM0</td></tr>
+                        <tr><td>RM3,000</td><td>~RM20–50</td></tr>
+                        <tr><td>RM5,000</td><td>~RM100–300</td></tr>
+                        <tr><td>RM8,000</td><td>~RM400–800</td></tr>
+                        <tr><td>RM12,000+</td><td>RM1,000+</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 20px;">Actual PCB depends on tax reliefs and personal details.</p>
+
+                <h3>Penalties & Compliance</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px;">Employers</h4>
+                        <ul style="list-style-type: none; padding: 0; font-size: 0.9rem; color: #475569;">
+                            <li style="margin-bottom: 5px;">• Late payment: 10% penalty (+5% after 60 days)</li>
+                            <li>• Not paying LHDN: Fine up to RM20,000</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px;">Employees</h4>
+                        <ul style="list-style-type: none; padding: 0; font-size: 0.9rem; color: #475569;">
+                            <li>• Late tax filing: 10% penalty</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Calculate Yearly Income Tax (PCB) -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>Calculate Yearly Income Tax (PCB)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Estimate your annual income tax based on your monthly salary</p>
+
+                <div style="margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border);">
+                    <p style="margin-bottom: 5px;"><strong>Annual Income</strong> = Monthly Salary × 12</p>
+                    <p><strong>Estimated Tax</strong> = Based on tax brackets</p>
+                </div>
+
+                <h3>Example: Monthly Salary RM5,000</h3>
+                <p><strong>Annual Income: RM60,000</strong></p>
+                <ul style="list-style-type: none; padding: 0; margin-bottom: 15px; color: #475569;">
+                    <li>• First RM5,000 → 0%</li>
+                    <li>• Next RM15,000 → 1%</li>
+                    <li>• Next RM20,000 → 3%</li>
+                    <li>• Remaining RM20,000 → 8%</li>
+                </ul>
+                <p style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 20px;">Estimated Total Tax: ~RM1,500–RM3,000</p>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 20px;">Actual tax depends on reliefs, deductions, and tax category.</p>
+            </div>
+
+            <!-- Section: Example Allowable Tax Deductions -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>Example Allowable Tax Deductions</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Reduce your taxable income with common deductions in Malaysia</p>
+                
+                <ul style="list-style-type: none; padding: 0; margin-bottom: 20px;">
+                    <li style="margin-bottom: 12px;"><strong>EPF Contribution</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Mandatory retirement savings contribution</span></li>
+                    <li style="margin-bottom: 12px;"><strong>SOCSO Contribution</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Social security protection contribution</span></li>
+                    <li style="margin-bottom: 12px;"><strong>Lifestyle Relief</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Books, gadgets, internet, gym (up to RM2,500)</span></li>
+                    <li style="margin-bottom: 12px;"><strong>Medical Expenses</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Self, spouse, or children medical costs</span></li>
+                    <li style="margin-bottom: 12px;"><strong>Education Fees</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Self-development or approved courses</span></li>
+                    <li style="margin-bottom: 12px;"><strong>Child Relief</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Tax relief for each dependent child</span></li>
+                    <li style="margin-bottom: 12px;"><strong>Insurance & Takaful</strong><br><span style="color: var(--text-muted); font-size: 0.9rem;">Life insurance or family takaful contributions</span></li>
+                </ul>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Actual eligibility and limits depend on LHDN guidelines.</p>
+            </div>
+
+            <!-- Section 6: Deadline Submission -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>Deadline Submission for Employers</h2>
+                <p>EPF (KWSP), SOCSO (PERKESO), and EIS contributions <strong>must be submitted on or before the 15th of the following month</strong>.</p>
+                <ul style="list-style-type: disc; margin-left: 20px; margin-top: 15px; color: #64748b; font-size: 0.875rem;">
+                    <li>Late payments may result in penalties</li>
+                    <li>Deadlines are subject to changes by the respective authorities</li>
+                </ul>
+            </div>
+
+            <!-- Section 6: Official Calculators -->
+            <div class="content-card" style="margin-bottom: 2rem;">
+                <h2>Official Government Salary Calculators</h2>
+                <p>For official verification and precise statutory calculations, visit these government portals:</p>
+                <div class="links-grid">
+                    <a href="https://www.kwsp.gov.my/" target="_blank" class="btn-link">EPF Official Website</a>
+                    <a href="https://www.perkeso.gov.my/" target="_blank" class="btn-link">SOCSO Official Website</a>
+                    <a href="https://calc.hasil.gov.my/" target="_blank" class="btn-link">LHDN PCB Calculator</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Download Templates -->
+    <section id="templates" class="template-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2>Download Free Salary Templates</h2>
+                <p style="color: var(--text-muted);">Professional, ready-to-use templates for payroll management.</p>
+            </div>
+            
+            <div class="template-grid">
+                <!-- Template 1: Payslip -->
+                <div class="template-card">
+                    <div class="template-preview">
+                        <div class="doc-page">
+                            <div class="doc-header"></div>
+                            <div class="doc-line"></div>
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                            <div class="doc-highlight"></div>
+                        </div>
+                    </div>
+                    <h3>Salary Payslip</h3>
+                    <p>Generate professional payslips for employees</p>
+                    <div class="template-buttons">
+                        <a href="https://docs.google.com/document/d/1XLiCHj4v_nU65Su5xHmkYBEyOs9A_I_DKI6LqEkjaQs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-primary">Download Docs</a>
+                        <a href="https://drive.google.com/file/d/1F06cjHwypURCTObkRjEG895IqOT2asJ7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-secondary">Download PDF</a>
+                    </div>
+                </div>
+                <!-- Template 2: Increment -->
+                <div class="template-card">
+                    <div class="template-preview">
+                        <div class="doc-page">
+                            <div class="doc-header"></div>
+                            <div class="doc-line"></div>
+                            <div class="doc-line"></div>
+                            <div class="doc-line"></div>
+                            <div class="doc-line" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <h3>Salary Increment</h3>
+                    <p>Track and manage employee salary increases</p>
+                    <div class="template-buttons">
+                        <a href="https://docs.google.com/document/d/1QQXVLvLCApfXJ9FizVO6IXGuqAGDOf410ZzHk7u10yQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-primary">Download Docs</a>
+                        <a href="https://drive.google.com/file/d/1RGzfAh9nhMnyvn2uYiYwzkyY63n0busD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-secondary">Download PDF</a>
+                    </div>
+                </div>
+                <!-- Template 3: Adjustment -->
+                <div class="template-card">
+                    <div class="template-preview">
+                        <div class="doc-page">
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+                        </div>
+                    </div>
+                    <h3>Leave & Salary Adjustment Record</h3>
+                    <p>Monitor leave deductions and salary adjustments</p>
+                    <div class="template-buttons">
+                        <a href="https://docs.google.com/document/d/1W1SJXa6tzy8g_VyMZBoDKAVXHSH-s_Ha9OWTsz8QHqA/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-primary">Download Docs</a>
+                        <a href="https://drive.google.com/file/d/1lR2uJGDDmxcvvf1fNq27csNBvCU0pAFZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-template btn-secondary">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Logo + Description -->
+                <div class="footer-col">
+                    <a href="/" class="logo" style="color: white; margin-bottom: 20px; display: block; font-size: 1.5rem;">SalaryCalc MY</a>
+                    <p style="color: #94a3b8; font-size: 0.9375rem; line-height: 1.6;">
+                        Accurate Malaysia salary calculator. Instantly calculate take-home pay after <br> EPF, SOCSO, EIS & PCB.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col footer-col-links">
+                    <h4>Quick Links</h4>
+                    <a href="#templates" class="footer-link">Free Salary Templates</a>
+                    <a href="#" class="footer-link">Blog</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SalaryCalc MY</p>
+                <p style="margin-top: 8px; font-size: 0.75rem; color: #64748b;">Data is estimated for reference only</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal-overlay">
+        <div class="modal">
+            <span class="modal-close" id="closeModal">&times;</span>
+            
+            <div id="modalFormContent">
+                <h2 id="modalTitle">Download Full Report</h2>
+                <p id="modalDescription">Enter your email address to receive the detailed salary breakdown and tax report.</p>
+                <form id="emailForm">
+                    <div class="form-group">
+                        <label class="form-label" for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" class="form-input" placeholder="you@example.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit & Download</button>
+                </form>
+            </div>
+
+            <div id="modalSuccessContent" style="display: none; padding: 20px 0;">
+                <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div id="modalFeedback">Thank you! The report has been sent to your email.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function openTab(evt, tabName) {
+            var i, content, tabs;
+            content = document.getElementsByClassName("contribution-content");
+            for (i = 0; i < content.length; i++) {
+                content[i].style.display = "none";
+            }
+            tabs = document.getElementsByClassName("contribution-tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].className = tabs[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const salaryForm = document.getElementById('salaryForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const placeholder = document.getElementById('placeholder');
+            const results = document.getElementById('results');
+            
+            // Form Submit Handler
+            salaryForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                calculateSalary();
+            });
+
+            // Reset Handler
+            resetBtn.addEventListener('click', function() {
+                placeholder.style.display = 'block';
+                results.style.display = 'none';
+                document.getElementById('incomeGroupSection').style.display = 'none';
+                document.getElementById('includePcb').checked = true;
+                document.getElementById('resTotalDeductions').textContent = '- RM 0.00';
+                document.getElementById('resTotalEmployerContribution').textContent = 'RM 0.00';
+            });
+
+            // Modal elements
+            const emailModal = document.getElementById('emailModal');
+            const downloadReportBtn = document.getElementById('downloadReportBtn');
+            const downloadPayslipBtn = document.getElementById('downloadPayslipBtn');
+            const closeModal = document.getElementById('closeModal');
+            const emailForm = document.getElementById('emailForm');
+            const modalFormContent = document.getElementById('modalFormContent');
+            const modalSuccessContent = document.getElementById('modalSuccessContent');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalFeedback = document.getElementById('modalFeedback');
+            
+            let currentDownloadType = 'report';
+            
+            // Persistent storage for email submission
+            let hasSubmittedEmail = localStorage.getItem('salaryCalc_hasSubmittedEmail') === 'true';
+            let userEmailAddress = localStorage.getItem('salaryCalc_userEmail') || '';
+
+            // Modal Handlers
+            downloadReportBtn.addEventListener('click', function() {
+                currentDownloadType = 'report';
+                openModal();
+            });
+
+            downloadPayslipBtn.addEventListener('click', function() {
+                currentDownloadType = 'payslip';
+                openModal();
+            });
+
+            function openModal() {
+                // Always show form to collect email, hide success message
+                modalFormContent.style.display = 'block';
+                modalSuccessContent.style.display = 'none';
+                modalFeedback.style.display = 'none';
+                
+                // Pre-fill email if we have it
+                const emailInput = document.getElementById('userEmail');
+                if (userEmailAddress) {
+                    emailInput.value = userEmailAddress;
+                }
+
+                if (currentDownloadType === 'report') {
+                    modalTitle.textContent = 'Download Salary Report';
+                    modalDescription.textContent = 'Enter your email address to receive the detailed salary breakdown and tax report.';
+                } else {
+                    modalTitle.textContent = 'Download Salary Payslip';
+                    modalDescription.textContent = 'Enter your email address to receive your professional salary payslip.';
+                }
+                
+                emailModal.style.display = 'flex';
+            }
+
+            function updateSuccessMessage() {
+                if (currentDownloadType === 'report') {
+                    modalFeedback.textContent = 'Thank you! The report has been sent to your email.';
+                } else {
+                    modalFeedback.textContent = 'Thank you! The salary payslip has been sent to your email.';
+                }
+            }
+
+            closeModal.addEventListener('click', function() {
+                emailModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === emailModal) {
+                    emailModal.style.display = 'none';
+                }
+            });
+
+            emailForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = document.getElementById('userEmail');
+                const emailValue = emailInput.value.trim();
+                
+                // Basic email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailValue || !emailRegex.test(emailValue)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                userEmailAddress = emailValue;
+                hasSubmittedEmail = true;
+                
+                // Store in localStorage for persistence
+                localStorage.setItem('salaryCalc_hasSubmittedEmail', 'true');
+                localStorage.setItem('salaryCalc_userEmail', userEmailAddress);
+                
+                // Hide form and show success
+                modalFormContent.style.display = 'none';
+                modalSuccessContent.style.display = 'block';
+                modalFeedback.style.display = 'block';
+                updateSuccessMessage();
+
+                // Auto-close after a short delay
+                setTimeout(() => {
+                    emailModal.style.display = 'none';
+                }, 2500);
+            });
+
+            function calculateSalary() {
+                // Get inputs
+                const grossSalary = parseFloat(document.getElementById('grossSalary').value) || 0;
+                const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+                
+                const includeEpf = document.getElementById('includeEpf').checked;
+                const includeSocso = document.getElementById('includeSocso').checked;
+                const includeEis = document.getElementById('includeEis').checked;
+                const includePcb = document.getElementById('includePcb').checked;
+
+                // 1. Employee Deductions
+                const epf = includeEpf ? (grossSalary * 0.11) : 0;
+                const socso = includeSocso ? (grossSalary * 0.005) : 0;
+                const eis = includeEis ? (grossSalary * 0.002) : 0;
+                
+                // 2. PCB (Potongan Cukai Bulanan)
+                let pcb = 0;
+                if (includePcb) {
+                    if (grossSalary < 3000) {
+                        pcb = 0;
+                    } else {
+                        // Formula: PCB = (((salary × 12) − (salary × 11% × 12) − 9000) × 5%) ÷ 12
+                        pcb = (((grossSalary * 12) - (grossSalary * 0.11 * 12) - 9000) * 0.05) / 12;
+                        pcb = Math.max(0, pcb); // Ensure not negative
+                    }
+                }
+
+                // 3. Total Employee Deductions
+                const totalDeductions = epf + socso + eis + pcb;
+
+                // 4. Take Home Pay
+                const takeHomePay = (grossSalary + bonus) - totalDeductions;
+
+                // 5. Employer Contributions
+                const epfEmployer = includeEpf ? (grossSalary * 0.13) : 0;
+                const socsoEmployer = includeSocso ? (grossSalary * 0.0175) : 0;
+                const eisEmployer = includeEis ? (grossSalary * 0.002) : 0;
+
+                // 6. Total Employer Contributions
+                const totalEmployerContribution = epfEmployer + socsoEmployer + eisEmployer;
+
+                // 7. Total Cost to Employer
+                const totalEmployerCost = (grossSalary + bonus) + totalEmployerContribution;
+
+                // Update UI
+                document.getElementById('resGrossMonthly').textContent = formatCurrency(grossSalary + bonus);
+                document.getElementById('resGrossAnnual').textContent = formatCurrency((grossSalary + bonus) * 12);
+                
+                document.getElementById('resEpf').textContent = '- ' + formatCurrency(epf);
+                document.getElementById('resSocso').textContent = '- ' + formatCurrency(socso);
+                document.getElementById('resEis').textContent = '- ' + formatCurrency(eis);
+                document.getElementById('resTax').textContent = '- ' + formatCurrency(pcb);
+                document.getElementById('resTotalDeductions').textContent = '- ' + formatCurrency(totalDeductions);
+                
+                document.getElementById('resEpfEmployer').textContent = formatCurrency(epfEmployer);
+                document.getElementById('resSocsoEmployer').textContent = formatCurrency(socsoEmployer);
+                document.getElementById('resEisEmployer').textContent = formatCurrency(eisEmployer);
+                document.getElementById('resTotalEmployerContribution').textContent = formatCurrency(totalEmployerContribution);
+                document.getElementById('resTotalEmployerCost').textContent = formatCurrency(totalEmployerCost);
+                
+                document.getElementById('resNetMonthly').textContent = formatCurrency(takeHomePay);
+                document.getElementById('resNetAnnual').textContent = formatCurrency(takeHomePay * 12);
+
+                // Update Labels to reflect rates
+                document.getElementById('labelEpf').textContent = `EPF (11%)`;
+                document.getElementById('labelEpfEmployer').textContent = `EPF (13%)`;
+                document.getElementById('labelSocso').textContent = `SOCSO (0.5%)`;
+                document.getElementById('labelSocsoEmployer').textContent = `SOCSO (1.75%)`;
+                document.getElementById('labelEis').textContent = `EIS (0.2%)`;
+                document.getElementById('labelEisEmployer').textContent = `EIS (0.2%)`;
+                
+                const pcbPercent = grossSalary > 0 ? ((pcb / grossSalary) * 100).toFixed(1) : 0;
+                document.getElementById('labelTax').textContent = `PCB (${pcbPercent}%)`;
+
+                // Update Visual Bar
+                const totalIncome = grossSalary + bonus;
+                const netPercent = totalIncome > 0 ? (takeHomePay / totalIncome) * 100 : 0;
+                const dedPercent = 100 - netPercent;
+                document.getElementById('barNet').style.width = netPercent + '%';
+                document.getElementById('barDeduction').style.width = dedPercent + '%';
+
+                // Income Group Logic
+                const totalMonthlyIncome = grossSalary + bonus;
+                let incomeGroup = 'B40';
+                let groupColor = '#ef4444'; // red-500
+                let groupBg = '#fef2f2'; // red-50
+                let groupBorder = '#fee2e2'; // red-100
+                let shortExplanation = 'lower income group';
+
+                if (totalMonthlyIncome > 10970) {
+                    incomeGroup = 'T20';
+                    groupColor = '#16a34a'; // green-600
+                    groupBg = '#f0fdf4'; // green-50
+                    groupBorder = '#dcfce7'; // green-100
+                    shortExplanation = 'top income group';
+                } else if (totalMonthlyIncome > 4850) {
+                    incomeGroup = 'M40';
+                    groupColor = '#ca8a04'; // yellow-600
+                    groupBg = '#fefce8'; // yellow-50
+                    groupBorder = '#fef9c3'; // yellow-100
+                    shortExplanation = 'middle income group';
+                }
+
+                const groupLabel = document.getElementById('resIncomeGroupLabel');
+                groupLabel.textContent = incomeGroup;
+                groupLabel.style.backgroundColor = groupColor;
+
+                const descriptionEl = document.getElementById('resIncomeGroupDescription');
+                descriptionEl.innerHTML = `With your total monthly income, you’re in the <strong style="color: ${groupColor}; font-weight: 800;">${incomeGroup} (${shortExplanation})</strong> in Malaysia.`;
+
+                const section = document.getElementById('incomeGroupSection');
+                section.style.backgroundColor = groupBg;
+                section.style.borderColor = groupBorder;
+                section.style.display = 'block';
+
+                // Toggle visibility
+                placeholder.style.display = 'none';
+                results.style.display = 'block';
+
+                // Smooth scroll to results on mobile
+                if (window.innerWidth <= 768) {
+                    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            function formatCurrency(amount) {
+                return 'RM ' + amount.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+        });
+    </script>
+</body>
+</html>
+
